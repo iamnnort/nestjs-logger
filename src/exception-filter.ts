@@ -11,12 +11,22 @@ export class LoggerExceptionFilter implements ExceptionFilter {
       const statusCode = exception.getStatus();
       const errorResponse = exception.getResponse();
 
-      return response.status(statusCode).json(errorResponse);
+      if (typeof errorResponse === 'string') {
+        return response.status(statusCode).json({
+          message: errorResponse,
+          statusCode: statusCode,
+        });
+      }
+
+      return response.status(statusCode).json({
+        message: errorResponse['message'],
+        messageCode: errorResponse['messageCode'],
+        statusCode: statusCode,
+      });
     }
 
     response.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
-      message: 'Something went wrong.',
-      error: 'Internal Server Error',
+      message: 'Something went wrong',
       statusCode: HttpStatus.INTERNAL_SERVER_ERROR,
     });
   }
