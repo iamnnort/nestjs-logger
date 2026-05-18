@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'http';
 import type { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
+import { stdSerializers } from 'pino';
 import type { Params as NestJsPinoParams } from 'nestjs-pino';
 import { OPTIONS_TYPE } from './module-definition';
 import { RequestMethod } from '@nestjs/common';
@@ -103,6 +104,9 @@ export function makePinoParams(options: typeof OPTIONS_TYPE): NestJsPinoParams {
         },
         customAttributeKeys: {
           err: 'error',
+        },
+        serializers: {
+          error: stdSerializers.err,
         },
       },
       formatter.makeLogStream(),

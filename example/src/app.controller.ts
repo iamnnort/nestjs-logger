@@ -36,4 +36,13 @@ export class AppController {
   userError() {
     this.loggerService.error('User error.');
   }
+
+  @Post('error-object')
+  errorObject() {
+    try {
+      throw new Error('Error object test.');
+    } catch (e) {
+      this.loggerService.error({ error: e });
+    }
+  }
 }
