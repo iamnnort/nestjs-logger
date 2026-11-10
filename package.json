@@ -1,6 +1,6 @@
 {
   "name": "@iamnnort/nestjs-logger",
-  "version": "3.0.3",
+  "version": "3.1.0",
   "description": "Logger module for NestJS - Simple - Informative - Pretty",
   "license": "MIT",
   "repository": {
@@ -32,7 +32,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@iamnnort/config": "^2.0.2",
+    "@iamnnort/config": "^2.1.0",
     "nestjs-pino": "^4.5.0",
     "pino-http": "^10.4.0"
   },

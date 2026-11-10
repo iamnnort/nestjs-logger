@@ -83,6 +83,32 @@ export class AppModule {}
 
 Levels (most to least verbose): `trace`, `debug`, `info`, `warn`, `error`, `fatal`.
 
+### Redaction
+
+Sensitive data is replaced with `[redacted]` in HTTP logs: the URL, the query string and the request body.
+
+Fields are redacted by name at any depth. Names are compared ignoring case, `_` and `-`, so `apiKey`, `api_key` and `API-KEY` all match. Redacted by default: `accessToken`, `refreshToken`, `apiKey`, `password`, `secretKey`, `clientSecret`, `privateKey`, `apiSecretKey`, `apiPublishableKey`, `botTgToken`, `botMaxToken`, `providerToken`.
+
+Set `redactedKeys` to add more field names, and `redactedValues` to hide known values, such as a token, wherever they appear. The URL-encoded form of each value is replaced too.
+
+```ts
+LoggerModule.register({
+  level: LoggerLevels.INFO,
+  redactedKeys: ['phone', 'passport'],
+  redactedValues: [webhookSecret],
+});
+```
+
+```
+INFO (Http): POST /webhooks/[redacted]?api_key=[redacted] 201 Created (4ms)
+    request: {
+      "phone": "[redacted]",
+      "credentials": { "password": "[redacted]" }
+    }
+```
+
+Messages written through `LoggerService` are not redacted.
+
 ### Using the logger in your code
 
 Inject `LoggerService` and set the context to get a named logger:

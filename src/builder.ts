@@ -40,6 +40,11 @@ function toAxiosError(req: IncomingMessage, res: ServerResponse, error: Error): 
 export function makePinoParams(options: typeof OPTIONS_TYPE): NestJsPinoParams {
   const formatter = new HttpMessageFormatter();
 
+  const redaction = {
+    redactedKeys: options.redactedKeys,
+    redactedValues: options.redactedValues,
+  };
+
   return {
     pinoHttp: [
       {
@@ -50,6 +55,7 @@ export function makePinoParams(options: typeof OPTIONS_TYPE): NestJsPinoParams {
           const response = toAxiosResponse(req, {} as ServerResponse);
 
           const messageBuilder = new HttpMessageBuilder({
+            ...redaction,
             response,
           });
 
@@ -59,6 +65,7 @@ export function makePinoParams(options: typeof OPTIONS_TYPE): NestJsPinoParams {
           const response = toAxiosResponse(req, res);
 
           const messageBuilder = new HttpMessageBuilder({
+            ...redaction,
             response,
             duration,
           });
@@ -69,6 +76,7 @@ export function makePinoParams(options: typeof OPTIONS_TYPE): NestJsPinoParams {
           const response = toAxiosResponse(req, res);
 
           const messageBuilder = new HttpMessageBuilder({
+            ...redaction,
             response,
           });
 
@@ -86,6 +94,7 @@ export function makePinoParams(options: typeof OPTIONS_TYPE): NestJsPinoParams {
           const axiosError = toAxiosError(req, res, error);
 
           const messageBuilder = new HttpMessageBuilder({
+            ...redaction,
             error: axiosError,
           });
 

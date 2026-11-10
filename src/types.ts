@@ -1,5 +1,7 @@
 export type LoggerConfig = {
   level: LoggerLevels;
+  redactedKeys?: string[];
+  redactedValues?: string[];
 };
 
 export enum LoggerLevels {
