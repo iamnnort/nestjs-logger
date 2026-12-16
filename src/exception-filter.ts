@@ -22,6 +22,7 @@ export class LoggerExceptionFilter implements ExceptionFilter {
         message: errorResponse['message'],
         messageCode: errorResponse['messageCode'],
         statusCode: statusCode,
+        data: errorResponse['data'],
       });
     }
 
